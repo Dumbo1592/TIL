@@ -1,0 +1,79 @@
+DOM(Document Object Model)란?
+DOM은 HTML 문서를 자바스크립트가 접근하고 조작할 수 있도록 브라우저가 객체 형태의 트리 구조로 표현한 것이다.
+HTML은 문서의 원본 코드이고, DOM은 브라우저가 해당 코드를 해석하여 만든 객체 구조다.
+
+React란?
+React는 자바스크립트를 기반으로 사용자 인터페이스를 
+효율적으로 만들고 관리하기 위한 라이브러리
+기존 HTML, CSS, JavaScript에서는 화면의 요소를 직접 찾아 수정해야 했지만, 
+React에서는 화면을 컴포넌트 단위로 나누고 데이터와 상태를 기반으로 화면을 구성한다.
+
+기존 자바스크립트
+<h1 id="count">0</h1>
+<button id="btn">증가</button>
+<script>
+  let count = 0;
+  document.querySelector("#btn").addEventListener("click", () => {
+    count++;
+    document.querySelector("#count").textContent = count;
+  });
+</script>
+
+React
+import { useState } from "react";
+function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <>
+      <h1>{count}</h1>
+      <button onClick={() => setCount(count + 1)}>
+        증가
+      </button>
+    </>
+  );
+}
+export default App;
+
+   JavaScript	            React
+DOM 요소를 직접 찾음	   JSX로 화면 구성
+화면의 내용을 직접 수정	   상태값을 변경
+이벤트 리스너 등록	     이벤트 속성 사용
+화면 변경을 직접 관리	React가 화면 변경을 관리
+
+컴포넌트:
+화면을 독립적이고 재사용 가능한 구성 요소로 나눈 것
+
+JSX:
+JavaScript 코드 안에서 HTML과 유사한 문법으로 화면을 작성하는 방식
+
+Props:
+부모 컴포넌트에서 자식 컴포넌트로 데이터를 전달하는 방식
+
+State:
+컴포넌트에서 관리하며 화면에 영향을 주는 변경 가능한 데이터다
+
+Virtual DOM:
+React는 렌더링 과정에서 UI의 이전 결과와 새로운 결과를 비교하여 실제 DOM에 필요한 변경 사항을 반영한다.
+
+React 프로젝트 폴더 구조:
+node_modules: 설치된 라이브러리
+public: 이미지 등 정적 파일
+components: 재사용 가능한 화면 구성 요소
+pages: 페이지별 화면 구성
+data: 상품 및 서비스 데이터
+App.jsx: 최상위 화면 컴포넌트
+main.jsx: React 실행 시작점
+index.html: 브라우저가 불러오는 HTML 문서
+package.json: 프로젝트 설정 및 패키지 정보
+vite.config.js: Vite 개발 환경 설정
+
+JSX: 화면 작성
+Component: 화면 분리 및 재사용
+3Props: 컴포넌트 간 데이터 전달
+useState: 상태 관리
+Event: 사용자 입력 및 클릭 처리
+조건부 렌더링: 조건에 따른 화면 출력
+map, filter, find: 데이터 기반 화면 구성
+useEffect: 외부 시스템과의 동기화
+useRef: DOM 접근 및 값 참조
+상태 끌어올리기: 여러 컴포넌트의 상태 공유
